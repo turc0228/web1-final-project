@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three Star Media</title>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <!-- I placed the logo inside a link so visitors can click it to return to the homepage. I gave the image a class so I can control its size and positioning with CSS, keeping it on the left side of the header to match the desktop mockup. -->
+
+            <!-- AI prompt to generate the HTML for my company logo inside the header container using my logo image:
+             Add the HTML for my Three Star Media logo inside the existing header container. Use the image located at images/logo.png, make the logo clickable, and include appropriate alternative text. Give it a meaningful class name. Only generate this small piece of HTML, without changing anything else. -->
+            <a href="index.html" class="header-logo-link">
+                <img src="images/logo.png" alt="Three Star Media logo" class="header-logo">
+            </a>
+
+            <!-- I used nav and ul to organize the links together so visitors can easily move between different sections of the website. I plan to style the links horizontally on desktop and vertically on mobile when I add CSS. -->
+            <nav class="main-navigation">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- I added a search form so visitors can enter a search term. I will style the search bar and buttons when I start working with CSS. -->
+            <form class="search-form">
+                <label for="search">Search</label>
+                <input type="text" id="search" name="search" placeholder="Search">
+                <button type="submit">Search</button>
+            </form>
+
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner" id="home">
+            <img src="images/main-banner.jpg" alt="Interior of the Three Star Media Office">
+
+            <!-- I grouped the heading, paragraph and link together because they are all part of the welcome message. I plan to position this content over the office image when I add CSS. -->
+
+            <!-- AI prompt to generate the welcome banner heading, introductory paragraph and Connect with us link, using only classes for the main section and content container:
+             Generate the HTML for the text content of my Three Star Media welcome banner. Include a heading saying "Welcome to Three Star Media", a short original introductory paragraph about the company and a "Connect with us" link pointing to #contact. Group the content inside a div with the class welcome-content. Only use classes on the main section and content container, not on every individual element. Do not use Lorem Ipsum, CSS or generate any other sections. -->
+            <div class="welcome-content">
+                <h1>Welcome to Three Star Media</h1>
+                <p>Three Star Media is a full-service creative agency helping brands connect with audiences through strategic digital solutions, engaging content, and memorable design.</p>
+                <a href="#contact">Connect with us</a>
+            </div>
+        </section>
+
+        <!-- About Us -->
+         <!-- I created a separate section for the About Us content to keep it organized and separate from the welcome banner. I grouped the heading and paragraph together so they can be positioned beside the image. When I add CSS, I plan to place the image on one side and the text on the other for desktop, then stack them on mobile. -->
+        <section class="about-us" id="about">
+            <img src="images/about-us.jpg" alt="A recreation space with a ping pong table, seating area, and outdoor patio">
+
+            <div class="about-content">
+                <h2>About Us</h2>
+
+                <!-- AI prompt used to generate the About Us paragraph:
+                 Write a short, original paragraph for the About Us section of my Three Star Media website. Keep the wording general and creative. Do not invent specific services, products, company history, or other details. Only fill in the existing empty paragraph. Do not change anything else or add CSS or JavaScript. -->
+
+                <p>Three Star Media is built around thoughtful ideas and creative collaboration, helping stories take shape and brands find their voice in a thoughtful, engaging way.</p>
+            </div>
+        </section>
+
+        <!-- Our Services -->
+         <!-- I created a separate section for Our Services and grouped the five service cards inside a container to keep them organized. Each service has its own image, heading, description, and link. When I add the CSS, I plan to arrange the cards in a grid on desktop and stack them vertically on mobile. -->
+        <section class="our-services" id="services">
+            <h2>Our Services</h2>
+
+            <!-- AI prompt used to generate the five service descriptions:
+             Write five short, original descriptions for the Our Services section of my Three Star Media website. The descriptions should match their respective headings: Digital Transformation, Marketing, Video Production, Web Development, and Print. Keep the wording professional, engaging, and consistent in tone, with each description being approximately 2 sentences long. Do not invent specific company details, client names, statistics, or guarantees. Use general, creative descriptions that explain what each service could involve. Fill in only the five existing empty paragraph elements, keeping all headings, images, alt text, links, classes, and HTML structure exactly as they are. Do not add CSS, JavaScript, or any other elements. -->
+            <div class="services-container">
+
+                <div class="service-card">
+                    <img src="images/digital.jpg" alt="Person using a laptop and smartphone at a desk">
+                    <h3>Digital Transformation</h3>
+                    <p>Digital transformation brings technology and thoughtful strategy together to improve how ideas become experiences. We explore creative, practical ways to modernize digital touchpoints and support evolving goals.</p>
+                    <a href="#contact">Digital Plans</a>
+                </div>
+
+                <div class="service-card">
+                    <img src="images/marketing.jpg" alt="Laptop displaying a marketing analytics dashboard">
+                    <h3>Marketing</h3>
+                    <p>Marketing turns clear ideas into engaging messages that connect with the right audience. Through considered planning and creative storytelling, campaigns can build awareness and inspire meaningful action.</p>
+                    <a href="#contact">Marketing Plans</a>
+                </div>
+
+                <div class="service-card">
+                    <img src="images/video.jpg" alt="Hand holding a smartphone displaying the YouTube logo">
+                    <h3>Video Production</h3>
+                    <p>Video production combines visual storytelling, sound, and motion to communicate ideas with impact. From initial concept to final presentation, each frame can be shaped to inform, entertain, or inspire.</p>
+                    <a href="#contact">Video Plans</a>
+                </div>
+
+                <div class="service-card">
+                    <img src="images/web.jpg" alt="Smartphone displaying a social media login page on a notebook">
+                    <h3>Web Development</h3>
+                    <p>Web development creates polished, functional digital spaces that are designed around an audience's needs. Clean structure and engaging interfaces help make every visit clear, accessible, and memorable.</p>
+                    <a href="#contact">Web Plans</a>
+                </div>
+
+                <div class="service-card">
+                    <img src="images/print.jpg" alt="Row of newspaper and magazine vending boxes on a city sidewalk">
+                    <h3>Print</h3>
+                    <p>Print brings visual ideas into the physical world through thoughtful layouts and compelling design. From everyday materials to larger formats, each piece can be crafted to communicate with clarity and style.</p>
+                    <a href="#contact">Print Plans</a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
