@@ -42,10 +42,9 @@
     <main class="main-content">
 
         <!-- Welcome Banner -->
+         <!-- I made the welcome banner its own section because it is the first main content visitors see when they open the website. I placed the banner image inside the section and grouped the heading, paragraph, and Connect with us link inside the welcome-content div so they can be positioned together over the image. When I add CSS, I plan to create the dark overlay shown in the mockup, position the text and button over the image, and adjust the layout so it works on both desktop and mobile screens. -->
         <section class="welcome-banner" id="home">
             <img src="images/main-banner.jpg" alt="Interior of the Three Star Media Office">
-
-            <!-- I grouped the heading, paragraph and link together because they are all part of the welcome message. I plan to position this content over the office image when I add CSS. -->
 
             <!-- AI prompt to generate the welcome banner heading, introductory paragraph and Connect with us link, using only classes for the main section and content container:
              Generate the HTML for the text content of my Three Star Media welcome banner. Include a heading saying "Welcome to Three Star Media", a short original introductory paragraph about the company and a "Connect with us" link pointing to #contact. Group the content inside a div with the class welcome-content. Only use classes on the main section and content container, not on every individual element. Do not use Lorem Ipsum, CSS or generate any other sections. -->
@@ -128,6 +127,7 @@
                 <!-- AI prompt used to generate the Our Vision paragraph:
                  Write a short, original paragraph for the Our Vision section of my Three Star Media website. Keep the wording professional, positive, and inspiring. Focus on ideas about creativity, growth, and looking toward the future. Do not invent specific company history, services, achievements, or statistics. Only fill in the existing empty paragraph element. Keep the heading, image, link, classes, and HTML structure exactly as they are. Do not add CSS, JavaScript, or any other elements. -->
                 <p>Our vision is shaped by curiosity, imagination, and a desire to keep growing with a changing world. By embracing fresh ideas and thoughtful creativity, we look toward the future with confidence and purpose.</p>
+                <a href="#about">Learn More</a>
             </div>
         </section>
 
@@ -161,30 +161,88 @@
             </div>
         </section>
 
+        
         <!-- Contact Us -->
-         <!-- I created a separate section for Contact Us so visitors have a clear place to get in touch with the company. I used a form with labels, input fields, and a message area to collect their contact information and questions. When I add CSS, I plan to arrange the form to match the mockup and make it easy to use on both desktop and mobile. -->
+         <!-- I created a separate section for Contact Us so visitors have a clear place to get in touch with the company. I grouped the contact form and location together inside one container because they appear side by side in the desktop mockup. I also added a heading above the form to make its purpose clear. When I add CSS, I plan to position the form and map in two columns on desktop and stack them on mobile. -->
         <section class="contact-us" id="contact">
             <h2>Contact Us</h2>
 
             <div class="contact-container">
 
-                <form class="contact-form">
-                    <label for="full-name">Full Name</label>
-                    <input type="text" id="full-name" name="full-name" required>
+                <div class="contact-form-container">
+                    <h3>Send us a message</h3>
 
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
+                    <form class="contact-form">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" name="full-name" required>
 
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" required></textarea>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
 
-                    <button type="submit">Send</button>
-                </form>
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+
+                        <button type="submit">Send</button>
+                    </form>
+                </div>
+
+                <div class="location-container">
+                    <h3>Location</h3>
+
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2803.9488705579765!2d-75.75881522373203!3d45.3498443710724!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cce0718cc4a6ad7%3A0xc6cc467725843e2b!2sAlgonquin%20College%20-%20Ottawa%20Campus!5e0!3m2!1sen!2sca!4v1796118019864!5m2!1sen!2sca" 
+                        title="Map showing Algonquin College Ottawa Campus"
+                        width="600" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                </div>
 
             </div>
         </section>
 
+
+        <!-- Hours of Operation -->
+         <!-- I used a table to organize the company's hours of operation because it makes the days and their corresponding hours easy to compare. I seperated the information into rows and columns so it stays organized. When I add CSS, I plan to style the table to match the mockup and make it easy to read on desktop and mobile. -->
+        <section class="hours-of-operation">
+            <h2>Hours of Operation</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Days</th>
+                        <th scope="col">Hours</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Monday - Friday</td>
+                        <td>9 AM - 6 PM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Saturday - Sunday</td>
+                        <td>Closed</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
     </main>
+
+    <!-- Footer -->
+     <!-- I used the footer element to keep the copyright information seperate from the main content of the website. I grouped the footer text inside its own container so I can organize and position it more easily when I add CSS. I plan to style it to match the bottom of the desktop and mobile mockups. -->
+    <footer class="site-footer">
+        <div class="footer-container">
+
+            <p>Copyright &copy; 2026 Three Star Media</p>
+
+            <p>All images and content are for educational purposes.</p>
+
+        </div>
+    </footer>
 
 </body>
 </html>
