@@ -66,7 +66,6 @@
 
                 <!-- AI prompt used to generate the About Us paragraph:
                  Write a short, original paragraph for the About Us section of my Three Star Media website. Keep the wording general and creative. Do not invent specific services, products, company history, or other details. Only fill in the existing empty paragraph. Do not change anything else or add CSS or JavaScript. -->
-
                 <p>Three Star Media is built around thoughtful ideas and creative collaboration, helping stories take shape and brands find their voice in a thoughtful, engaging way.</p>
             </div>
         </section>
@@ -114,6 +113,73 @@
                     <p>Print brings visual ideas into the physical world through thoughtful layouts and compelling design. From everyday materials to larger formats, each piece can be crafted to communicate with clarity and style.</p>
                     <a href="#contact">Print Plans</a>
                 </div>
+
+            </div>
+        </section>
+
+        <!-- Our Vision -->
+         <!-- I created a separate section for Our Vision to highlight the company's goals and future direction. I grouped the heading, paragraph, and link together so the content stays organized. When I add CSS, I plan to position the text over the background image to match the layout of the mockup -->
+        <section class="our-vision" id="vision">
+            <img src="images/vision.jpg" alt="Five small paper boats arranged on a surface with dramatic shadows">
+
+            <div class="vision-content">
+                <h2>Our Vision</h2>
+
+                <!-- AI prompt used to generate the Our Vision paragraph:
+                 Write a short, original paragraph for the Our Vision section of my Three Star Media website. Keep the wording professional, positive, and inspiring. Focus on ideas about creativity, growth, and looking toward the future. Do not invent specific company history, services, achievements, or statistics. Only fill in the existing empty paragraph element. Keep the heading, image, link, classes, and HTML structure exactly as they are. Do not add CSS, JavaScript, or any other elements. -->
+                <p>Our vision is shaped by curiosity, imagination, and a desire to keep growing with a changing world. By embracing fresh ideas and thoughtful creativity, we look toward the future with confidence and purpose.</p>
+            </div>
+        </section>
+
+        <!-- Our Team -->
+         <!-- I created a separate section for Our Team to introduce the people behind the company. I used individual containers for each team member so their photos, names, job titles, and descriptions stay grouped together. When I add CSS, I plan to position the two profiles side by side on desktop and stack them vertically on mobile to match the mockup. -->
+        <section class="our-team" id="team">
+            <h2>Our Team</h2>
+
+            <!-- AI prompt used to generate both team member descriptions:
+             Write two short, original biographies for the Our Team section of my Three Star Media website. One biography is for John Doe, CEO and Co-owner, and the other is for Bob Rite, CFO and Co-owner. Keep both descriptions professional, friendly, and approximately two sentences long. Do not invent specific personal histories, qualifications, achievements, or company details. Fill in only the two existing empty paragraph elements. Keep all headings, images, alt text, classes, and HTML structure exactly as they are. Do not add CSS, JavaScript, or any other elements. -->
+            <div class="team-container">
+
+                <div class="team-member">
+                    <img src="images/john.jpg" alt="John Doe standing in front of a colourful graffiti wall">
+                    <div class="team-content">
+                        <h3>John Doe</h3>
+                        <h4>CEO and Co-owner</h4>
+                        <p>John brings a thoughtful, people-first approach to leadership and helps guide the team toward shared goals. His focus on clear communication and creative collaboration creates an encouraging environment for new ideas.</p>
+                    </div>
+                </div>
+
+                <div class="team-member">
+                    <img src="images/bob.jpg" alt="Bob Rite sitting in front of a brick wall">
+                    <div class="team-content">
+                        <h3>Bob Rite</h3>
+                        <h4>CFO and Co-Owner</h4>
+                        <p>Bob supports the team with a practical outlook, steady leadership, and an eye toward sustainable growth. He values organization, open collaboration, and helping everyone feel confident in the path ahead.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Us -->
+         <!-- I created a separate section for Contact Us so visitors have a clear place to get in touch with the company. I used a form with labels, input fields, and a message area to collect their contact information and questions. When I add CSS, I plan to arrange the form to match the mockup and make it easy to use on both desktop and mobile. -->
+        <section class="contact-us" id="contact">
+            <h2>Contact Us</h2>
+
+            <div class="contact-container">
+
+                <form class="contact-form">
+                    <label for="full-name">Full Name</label>
+                    <input type="text" id="full-name" name="full-name" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+
+                    <button type="submit">Send</button>
+                </form>
 
             </div>
         </section>
