@@ -1,0 +1,283 @@
+/****************************
+        CSS RESET
+****************************/
+
+/* http://meyerweb.com/eric/tools/css/reset/ 
+   v2.0 | 20110126
+   License: none (public domain)
+*/
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: 100%;
+	font: inherit;
+	vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section {
+	display: block;
+}
+body {
+	line-height: 1;
+}
+ol, ul {
+	list-style: none;
+}
+blockquote, q {
+	quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+	content: '';
+	content: none;
+}
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+
+/****************************
+        GLOBAL STYLES
+****************************/
+
+/* I started with global styles to create a consistent foundation for the website. I used border-box sizing so padding and borders are included in an element's total width. This makes it easier to control the layout as I add more sections. */
+
+* {
+    box-sizing: border-box;
+}
+
+/* I used the Open Sans font required by the assignment. I also increased the line height from the CSS reset so paragraphs have enough space between lines and are easier to read. */
+
+body {
+    line-height: 1.5;
+    font-family: "Open Sans", sans-serif;
+    font-size: 1rem;
+    color: #222;
+}
+
+/* I made images responsive so they stay within their parent containers instead of overflowing on smaller screens. Display block also removes the extra space that can appear underneath inline images. */
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* I limited the main content to 1200px as required by the assignment. The automatic side margins centre the content when the screen is wider than the maximum width, while allowing it to use the available width on mobile. */
+
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/****************************
+    HEADER & NAVIGATION
+****************************/
+
+/* I used the dark charcoal colour from the required palette for the header background. This creates contrast with the gold navigation area and matches the mobile mockup. */
+
+.site-header {
+    background-color: #222;
+}
+
+/* I used Flexbox with a column direction to stack the logo, navigation and search form vertically on mobile. This follows the mobile-first layout shown in the mockup. */
+
+.header-container {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1rem 1rem;
+    text-align: center;
+}
+
+/* I gave the logo link a full-width gold background to create the coloured strip shown at the top of the mobile mockup. I aligned the logo to the left rather than centring it because that is where it appears in the design. */
+
+.header-logo-link {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+    background-color: #c78c06;
+    text-align: left;
+}
+
+/* I reduced the logo width so it fits comfortably inside the gold header area without taking up too much space. The automatic height keeps the original image proportions. */
+
+.header-logo {
+    width: 60px;
+    height: auto;
+    margin: 0;
+}
+
+/* I used Flexbox to arrange the navigation links in a vertical column for the mobile layout. The links remain in their original HTML order, starting with Home. */
+
+.main-navigation ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* I made each navigation link a block element so the entire link area is clickable. Equal padding gives the links consistent spacing, while centred gold text makes them stand out against the dark background. */
+
+.main-navigation a {
+    display: block;
+    padding: 0.75rem;
+    color: #c78c06;
+    text-decoration: none;
+    text-align: center;
+}
+
+/* I used the first-child selector to style Home differently from the other links. The gold background visually connects it with the logo strip, while keeping its position centred with the rest of the navigation links. */
+
+.main-navigation li:first-child a {
+    background-color: #c78c06;
+    color: #222;
+}
+
+/* I used Flexbox to keep the search input and button beside each other. I limited the search form width so it does not stretch too far across the mobile screen, and centred it underneath the navigation. */
+
+.search-form {
+    display: flex;
+    max-width: 300px;
+    width: 100%;
+    margin: 1rem auto;
+    border: 1px solid #c78c06;
+}
+
+/* I kept the search label in the HTML so the form has an accessible label, but hid it visually to avoid showing an extra word beside the placeholder text. */
+
+.search-form label {
+    display: none;
+}
+
+/* I allowed the search input to grow and use the remaining space beside the button. The minimum width of zero prevents the input from forcing the form wider than its container. */
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem;
+    border: none;
+}
+
+/* I used the required gold and charcoal colours to make the search button match the rest of the header design. */
+
+.search-form button {
+    padding: 0.5rem;
+    background-color: #c78c06;
+    color: #222;
+    border: none;
+    cursor: pointer;
+}
+
+
+/****************************
+        WELCOME BANNER
+****************************/
+
+/* The mobile mockup shows the welcome text displayed over the office photograph. I used CSS Grid to layer the text content over the image so both elements appear together as one banner. */
+
+.welcome-banner {
+    display: grid;
+    grid-template-columns: 1fr;
+    background-color: #222;
+}
+
+/* I placed the image in the first grid row and column. It fills the available width while keeping its original proportions so it can adjust to smaller screens. */
+
+.welcome-banner img {
+    grid-column: 1;
+    grid-row: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* I placed the text content in the same grid area as the image. Align-self centres the content vertically, and the margin keeps it away from the edges. I used a transparent version of the required charcoal colour to help the white text stand out while keeping the photograph visible. */
+
+.welcome-content {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    margin: 1rem;
+    padding: 1rem;
+    background-color: rgba(34, 34, 34, 0.75);
+    color: white;
+}
+
+/* I made the heading larger and bolder so it stands out as the main introduction to the website. */
+
+.welcome-content h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+/* I kept the paragraph smaller than the heading and added line spacing to make the introductory text easier to read. */
+
+.welcome-content p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+/* I styled the Connect with us link as a button using the required gold colour so visitors can easily identify the main action. */
+
+.welcome-content a {
+    display: inline-block;
+    padding: 0.75rem 1rem;
+    background-color: #c78c06;
+    color: #222;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+
+/****************************
+        ABOUT US
+****************************/
+
+
+/****************************
+        OUR SERVICES
+****************************/
+
+
+/****************************
+        OUR VISION
+****************************/
+
+
+/****************************
+        OUR TEAM
+****************************/
+
+
+/****************************
+        CONTACT US
+****************************/
+
+
+/****************************
+        FOOTER
+****************************/
+
+
+/****************************
+        MEDIA QUERIES
+****************************/
