@@ -56,13 +56,13 @@ table {
         GLOBAL STYLES
 ****************************/
 
-/* I started with global styles to create a consistent foundation for the website. I used border-box sizing so padding and borders are included in an element's total width. This makes it easier to control the layout as I add more sections. */
+/* I used border-box so padding and borders are included in the total size of elements. This makes it easier to control the widths of sections and prevents extra spacing from making elements wider than expected. */
 
 * {
     box-sizing: border-box;
 }
 
-/* I used the Open Sans font required by the assignment. I also increased the line height from the CSS reset so paragraphs have enough space between lines and are easier to read. */
+/* I used the Open Sans font required by the assignment. I also changed the line height from the reset so paragraphs have more space between lines and are easier to read. */
 
 body {
     line-height: 1.5;
@@ -71,14 +71,14 @@ body {
     color: #222;
 }
 
-/* I made images responsive so they stay within their parent containers instead of overflowing on smaller screens. Display block also removes the extra space that can appear underneath inline images. */
+/* I made images responsive so they shrink to fit their containers instead of overflowing on smaller screens. Display block also removes the extra space underneath each image. */
 
 img {
     max-width: 100%;
     display: block;
 }
 
-/* I limited the main content to 1200px as required by the assignment. The automatic side margins centre the content when the screen is wider than the maximum width, while allowing it to use the available width on mobile. */
+/* I limited the main content to 1200px as required by the assignment. The automatic side margins keep it centred on larger screens while allowing it to use the available width on mobile. */
 
 .main-content {
     max-width: 1200px;
@@ -90,13 +90,13 @@ img {
     HEADER & NAVIGATION
 ****************************/
 
-/* I used the dark charcoal colour from the required palette for the header background. This creates contrast with the gold navigation area and matches the mobile mockup. */
+/* I used the dark charcoal colour from the required colour palette for the header. This gives the gold navigation links enough contrast and matches the dark background in the mockup. */
 
 .site-header {
     background-color: #222;
 }
 
-/* I used Flexbox with a column direction to stack the logo, navigation and search form vertically on mobile. This follows the mobile-first layout shown in the mockup. */
+/* I used Flexbox with a column direction to stack the logo, navigation and search form vertically on mobile. This follows the order shown in the mobile mockup. */
 
 .header-container {
     display: flex;
@@ -105,7 +105,7 @@ img {
     text-align: center;
 }
 
-/* I gave the logo link a full-width gold background to create the coloured strip shown at the top of the mobile mockup. I aligned the logo to the left rather than centring it because that is where it appears in the design. */
+/* I gave the logo link a full-width gold background to create the coloured strip shown at the top of the mobile mockup. I kept the logo on the left instead of centring it so it matches the reference. */
 
 .header-logo-link {
     display: block;
@@ -115,7 +115,7 @@ img {
     text-align: left;
 }
 
-/* I reduced the logo width so it fits comfortably inside the gold header area without taking up too much space. The automatic height keeps the original image proportions. */
+/* I reduced the logo width so it fits inside the gold area without taking up too much space. I used auto for the height to keep the original image proportions. */
 
 .header-logo {
     width: 60px;
@@ -123,7 +123,7 @@ img {
     margin: 0;
 }
 
-/* I used Flexbox to arrange the navigation links in a vertical column for the mobile layout. The links remain in their original HTML order, starting with Home. */
+/* I used Flexbox to stack the navigation links vertically on mobile. I kept the links in their original HTML order so visitors can move through the navigation from Home to Contact. */
 
 .main-navigation ul {
     display: flex;
@@ -143,14 +143,14 @@ img {
     text-align: center;
 }
 
-/* I used the first-child selector to style Home differently from the other links. The gold background visually connects it with the logo strip, while keeping its position centred with the rest of the navigation links. */
+/* I used first-child to select the Home link because it is the first item in my navigation list. I gave it a gold background so it blends with the gold logo area and makes the two parts of the header feel connected. */
 
 .main-navigation li:first-child a {
     background-color: #c78c06;
     color: #222;
 }
 
-/* I used Flexbox to keep the search input and button beside each other. I limited the search form width so it does not stretch too far across the mobile screen, and centred it underneath the navigation. */
+/* I used Flexbox to keep the search input and button beside each other. I limited the form width so it does not stretch too far across the mobile screen, and centred it underneath the navigation. */
 
 .search-form {
     display: flex;
@@ -160,13 +160,13 @@ img {
     border: 1px solid #c78c06;
 }
 
-/* I kept the search label in the HTML so the form has an accessible label, but hid it visually to avoid showing an extra word beside the placeholder text. */
+/* I kept the search label in the HTML so the form still has an accessible label, but hid it visually because the placeholder already shows what the input is for. */
 
 .search-form label {
     display: none;
 }
 
-/* I allowed the search input to grow and use the remaining space beside the button. The minimum width of zero prevents the input from forcing the form wider than its container. */
+/* I allowed the search input to grow and use the remaining space beside the button. The minimum width of zero stops it from making the form wider than its container. */
 
 .search-form input {
     flex: 1;
@@ -175,7 +175,7 @@ img {
     border: none;
 }
 
-/* I used the required gold and charcoal colours to make the search button match the rest of the header design. */
+/* I used the required gold and charcoal colours to make the search button match the rest of the header. I also added a pointer cursor to show that it can be clicked. */
 
 .search-form button {
     padding: 0.5rem;
@@ -190,7 +190,7 @@ img {
         WELCOME BANNER
 ****************************/
 
-/* The mobile mockup shows the welcome text displayed over the office photograph. I used CSS Grid to layer the text content over the image so both elements appear together as one banner. */
+/* I used CSS Grid to place the welcome text over the office photograph. Both elements use the same grid area so the text appears on top of the image instead of underneath it. */
 
 .welcome-banner {
     display: grid;
@@ -198,7 +198,7 @@ img {
     background-color: #222;
 }
 
-/* I placed the image in the first grid row and column. It fills the available width while keeping its original proportions so it can adjust to smaller screens. */
+/* I placed the image in the first grid row and column. I made it fill the available width and kept its height automatic so the image does not get stretched. */
 
 .welcome-banner img {
     grid-column: 1;
@@ -208,19 +208,20 @@ img {
     height: auto;
 }
 
-/* I placed the text content in the same grid area as the image. Align-self centres the content vertically, and the margin keeps it away from the edges. I used a transparent version of the required charcoal colour to help the white text stand out while keeping the photograph visible. */
+/* I placed the text content in the same grid area as the image. I removed the margin and set the width to 100% because my first version left gaps on the sides of the mobile overlay. The padding keeps the text away from the edges while the transparent charcoal background lets the photograph show through. */
 
 .welcome-content {
     grid-column: 1;
     grid-row: 1;
     align-self: center;
-    margin: 1rem;
+    margin: 0;
+    width: 100%;
     padding: 1rem;
     background-color: rgba(34, 34, 34, 0.75);
     color: white;
 }
 
-/* I made the heading larger and bolder so it stands out as the main introduction to the website. */
+/* I made the main heading larger and bold so it stands out over the photograph. The bottom margin gives it some space before the introductory paragraph. */
 
 .welcome-content h1 {
     font-size: 2.5rem;
@@ -236,7 +237,7 @@ img {
     margin-bottom: 1rem;
 }
 
-/* I styled the Connect with us link as a button using the required gold colour so visitors can easily identify the main action. */
+/* I styled the Connect with us link to look like a button. The gold background makes it stand out from the dark overlay and helps visitors notice the main link. */
 
 .welcome-content a {
     display: inline-block;
@@ -251,6 +252,42 @@ img {
 /****************************
         ABOUT US
 ****************************/
+
+/* I used the light gold background to separate the About Us section from the white sections around it. I kept the padding small so there is some gold space around the image without making the section too large. */
+
+.about-us {
+    background-color: #ffe6ac;
+    padding: 0.5rem;
+}
+
+/* I set the image to fill the available width inside the section. The automatic height keeps the image proportions while the section padding leaves a small gold border around it. */
+
+.about-us img {
+    width: 100%;
+    height: auto;
+}
+
+/* I added a small amount of space above the text so it does not sit directly against the image. I kept this smaller than the section padding to stay closer to the mobile mockup. */
+
+.about-content {
+    padding-top: 0.5rem;
+}
+
+/* I made the About Us heading larger and bold so it is easy to identify as the title of this section. */
+
+.about-content h2 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+/* I kept the paragraph smaller than the heading and added line spacing so the text is easier to read on mobile. */
+
+.about-content p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 0.5rem;
+}
 
 
 /****************************
