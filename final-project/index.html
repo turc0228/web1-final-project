@@ -8,17 +8,20 @@
 <body>
 
     <header class="site-header">
+
         <div class="header-container">
 
             <!-- I placed the logo inside a link so visitors can click it to return to the homepage. I gave the image a class so I can control its size and positioning with CSS, keeping it on the left side of the header to match the desktop mockup. -->
 
             <!-- AI prompt to generate the HTML for my company logo inside the header container using my logo image:
              Add the HTML for my Three Star Media logo inside the existing header container. Use the image located at images/logo.png, make the logo clickable, and include appropriate alternative text. Give it a meaningful class name. Only generate this small piece of HTML, without changing anything else. -->
+
             <a href="index.html" class="header-logo-link">
                 <img src="images/logo.png" alt="Three Star Media logo" class="header-logo">
             </a>
 
             <!-- I used nav and ul to organize the links together so visitors can easily move between different sections of the website. I plan to style the links horizontally on desktop and vertically on mobile when I add CSS. -->
+
             <nav class="main-navigation">
                 <ul>
                     <li><a href="#home">Home</a></li>
@@ -30,6 +33,7 @@
             </nav>
 
             <!-- I added a search form so visitors can enter a search term. I will style the search bar and buttons when I start working with CSS. -->
+
             <form class="search-form">
                 <label for="search">Search</label>
                 <input type="text" id="search" name="search" placeholder="Search">
@@ -37,26 +41,34 @@
             </form>
 
         </div>
-    </header>
-
-    <main class="main-content">
-
+        
         <!-- Welcome Banner -->
+
          <!-- I made the welcome banner its own section because it is the first main content visitors see when they open the website. I placed the banner image inside the section and grouped the heading, paragraph, and Connect with us link inside the welcome-content div so they can be positioned together over the image. When I add CSS, I plan to create the dark overlay shown in the mockup, position the text and button over the image, and adjust the layout so it works on both desktop and mobile screens. -->
+
         <section class="welcome-banner" id="home">
+
             <img src="images/main-banner.jpg" alt="Interior of the Three Star Media Office">
 
             <!-- AI prompt to generate the welcome banner heading, introductory paragraph and Connect with us link, using only classes for the main section and content container:
              Generate the HTML for the text content of my Three Star Media welcome banner. Include a heading saying "Welcome to Three Star Media", a short original introductory paragraph about the company and a "Connect with us" link pointing to #contact. Group the content inside a div with the class welcome-content. Only use classes on the main section and content container, not on every individual element. Do not use Lorem Ipsum, CSS or generate any other sections. -->
+
             <div class="welcome-content">
                 <h1>Welcome to Three Star Media</h1>
                 <p>Three Star Media is a full-service creative agency helping brands connect with audiences through strategic digital solutions, engaging content, and memorable design.</p>
                 <a href="#contact">Connect with us</a>
             </div>
+
         </section>
 
+    </header>
+
+    <main class="main-content">
+
         <!-- About Us -->
+
          <!-- I created a separate section for the About Us content to keep it organized and separate from the welcome banner. I grouped the heading and paragraph together so they can be positioned beside the image. When I add CSS, I plan to place the image on one side and the text on the other for desktop, then stack them on mobile. -->
+
         <section class="about-us" id="about">
             <img src="images/about-us.jpg" alt="A recreation space with a ping pong table, seating area, and outdoor patio">
 
@@ -65,59 +77,66 @@
 
                 <!-- AI prompt used to generate the About Us paragraph:
                  Write a short, original paragraph for the About Us section of my Three Star Media website. Keep the wording general and creative. Do not invent specific services, products, company history, or other details. Only fill in the existing empty paragraph. Do not change anything else or add CSS or JavaScript. -->
+
                 <p>Three Star Media is built around thoughtful ideas and creative collaboration, helping stories take shape and brands find their voice in a thoughtful, engaging way.</p>
             </div>
+
         </section>
 
         <!-- Our Services -->
+
          <!-- I created a separate section for Our Services and grouped the five service cards inside a container to keep them organized. Each service has its own image, heading, description, and link. When I add the CSS, I plan to arrange the cards in a grid on desktop and stack them vertically on mobile. -->
+
         <section class="our-services" id="services">
             <h2>Our Services</h2>
 
             <!-- AI prompt used to generate the five service descriptions:
              Write five short, original descriptions for the Our Services section of my Three Star Media website. The descriptions should match their respective headings: Digital Transformation, Marketing, Video Production, Web Development, and Print. Keep the wording professional, engaging, and consistent in tone, with each description being approximately 2 sentences long. Do not invent specific company details, client names, statistics, or guarantees. Use general, creative descriptions that explain what each service could involve. Fill in only the five existing empty paragraph elements, keeping all headings, images, alt text, links, classes, and HTML structure exactly as they are. Do not add CSS, JavaScript, or any other elements. -->
+
             <div class="services-container">
 
-                <div class="service-card">
+                <article class="service-card">
                     <img src="images/digital.jpg" alt="Person using a laptop and smartphone at a desk">
                     <h3>Digital Transformation</h3>
                     <p>Digital transformation brings technology and thoughtful strategy together to improve how ideas become experiences. We explore creative, practical ways to modernize digital touchpoints and support evolving goals.</p>
                     <a href="#contact">Digital Plans</a>
-                </div>
+                </article>
 
-                <div class="service-card">
+                <article class="service-card">
                     <img src="images/marketing.jpg" alt="Laptop displaying a marketing analytics dashboard">
                     <h3>Marketing</h3>
                     <p>Marketing turns clear ideas into engaging messages that connect with the right audience. Through considered planning and creative storytelling, campaigns can build awareness and inspire meaningful action.</p>
                     <a href="#contact">Marketing Plans</a>
-                </div>
+                </article>
 
-                <div class="service-card">
+                <article class="service-card">
                     <img src="images/video.jpg" alt="Hand holding a smartphone displaying the YouTube logo">
                     <h3>Video Production</h3>
                     <p>Video production combines visual storytelling, sound, and motion to communicate ideas with impact. From initial concept to final presentation, each frame can be shaped to inform, entertain, or inspire.</p>
                     <a href="#contact">Video Plans</a>
-                </div>
+                </article>
 
-                <div class="service-card">
+                <article class="service-card">
                     <img src="images/web.jpg" alt="Smartphone displaying a social media login page on a notebook">
                     <h3>Web Development</h3>
                     <p>Web development creates polished, functional digital spaces that are designed around an audience's needs. Clean structure and engaging interfaces help make every visit clear, accessible, and memorable.</p>
                     <a href="#contact">Web Plans</a>
-                </div>
+                </article>
 
-                <div class="service-card">
+                <article class="service-card">
                     <img src="images/print.jpg" alt="Row of newspaper and magazine vending boxes on a city sidewalk">
                     <h3>Print</h3>
                     <p>Print brings visual ideas into the physical world through thoughtful layouts and compelling design. From everyday materials to larger formats, each piece can be crafted to communicate with clarity and style.</p>
                     <a href="#contact">Print Plans</a>
-                </div>
+                </article>
 
             </div>
         </section>
 
         <!-- Our Vision -->
+
          <!-- I created a separate section for Our Vision to highlight the company's goals and future direction. I grouped the heading, paragraph, and link together so the content stays organized. When I add CSS, I plan to position the text over the background image to match the layout of the mockup -->
+
         <section class="our-vision" id="vision">
             <img src="images/vision.jpg" alt="Five small paper boats arranged on a surface with dramatic shadows">
 
@@ -126,44 +145,50 @@
 
                 <!-- AI prompt used to generate the Our Vision paragraph:
                  Write a short, original paragraph for the Our Vision section of my Three Star Media website. Keep the wording professional, positive, and inspiring. Focus on ideas about creativity, growth, and looking toward the future. Do not invent specific company history, services, achievements, or statistics. Only fill in the existing empty paragraph element. Keep the heading, image, link, classes, and HTML structure exactly as they are. Do not add CSS, JavaScript, or any other elements. -->
+
                 <p>Our vision is shaped by curiosity, imagination, and a desire to keep growing with a changing world. By embracing fresh ideas and thoughtful creativity, we look toward the future with confidence and purpose.</p>
                 <a href="#about">Learn More</a>
             </div>
         </section>
 
         <!-- Our Team -->
+
          <!-- I created a separate section for Our Team to introduce the people behind the company. I used individual containers for each team member so their photos, names, job titles, and descriptions stay grouped together. When I add CSS, I plan to position the two profiles side by side on desktop and stack them vertically on mobile to match the mockup. -->
+
         <section class="our-team" id="team">
             <h2>Our Team</h2>
 
             <!-- AI prompt used to generate both team member descriptions:
              Write two short, original biographies for the Our Team section of my Three Star Media website. One biography is for John Doe, CEO and Co-owner, and the other is for Bob Rite, CFO and Co-owner. Keep both descriptions professional, friendly, and approximately two sentences long. Do not invent specific personal histories, qualifications, achievements, or company details. Fill in only the two existing empty paragraph elements. Keep all headings, images, alt text, classes, and HTML structure exactly as they are. Do not add CSS, JavaScript, or any other elements. -->
+
             <div class="team-container">
 
-                <div class="team-member">
+                <article class="team-member">
                     <img src="images/john.jpg" alt="John Doe standing in front of a colourful graffiti wall">
                     <div class="team-content">
                         <h3>John Doe</h3>
                         <h4>CEO and Co-owner</h4>
                         <p>John brings a thoughtful, people-first approach to leadership and helps guide the team toward shared goals. His focus on clear communication and creative collaboration creates an encouraging environment for new ideas.</p>
                     </div>
-                </div>
+                </article>
 
-                <div class="team-member">
+                <article class="team-member">
                     <img src="images/bob.jpg" alt="Bob Rite sitting in front of a brick wall">
                     <div class="team-content">
                         <h3>Bob Rite</h3>
                         <h4>CFO and Co-Owner</h4>
                         <p>Bob supports the team with a practical outlook, steady leadership, and an eye toward sustainable growth. He values organization, open collaboration, and helping everyone feel confident in the path ahead.</p>
                     </div>
-                </div>
+                </article>
 
             </div>
         </section>
 
         
         <!-- Contact Us -->
+
          <!-- I created a separate section for Contact Us so visitors have a clear place to get in touch with the company. I grouped the contact form and location together inside one container because they appear side by side in the desktop mockup. I also added a heading above the form to make its purpose clear. When I add CSS, I plan to position the form and map in two columns on desktop and stack them on mobile. -->
+
         <section class="contact-us" id="contact">
             <h2>Contact Us</h2>
 
@@ -186,6 +211,36 @@
                     </form>
                 </div>
 
+                <!-- Hours of Operation -->
+
+                <!-- I used a table to organize the company's hours of operation because it makes the days and their corresponding hours easy to compare. I seperated the information into rows and columns so it stays organized. When I add CSS, I plan to style the table to match the mockup and make it easy to read on desktop and mobile. -->
+
+                <section class="hours-of-operation">
+                    <h2>Hours of Operation</h2>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Days</th>
+                                <th scope="col">Hours</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Monday - Friday</td>
+                                <td>9 AM - 6 PM</td>
+                            </tr>
+
+                            <tr>
+                                <td>Saturday - Sunday</td>
+                                <td>Closed</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+
                 <div class="location-container">
                     <h3>Location</h3>
 
@@ -193,7 +248,6 @@
                         title="Map showing Algonquin College Ottawa Campus"
                         width="600" 
                         height="450" 
-                        style="border:0;" 
                         allowfullscreen="" 
                         loading="lazy" 
                         referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -202,38 +256,12 @@
             </div>
         </section>
 
-
-        <!-- Hours of Operation -->
-         <!-- I used a table to organize the company's hours of operation because it makes the days and their corresponding hours easy to compare. I seperated the information into rows and columns so it stays organized. When I add CSS, I plan to style the table to match the mockup and make it easy to read on desktop and mobile. -->
-        <section class="hours-of-operation">
-            <h2>Hours of Operation</h2>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th scope="col">Days</th>
-                        <th scope="col">Hours</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <td>Monday - Friday</td>
-                        <td>9 AM - 6 PM</td>
-                    </tr>
-
-                    <tr>
-                        <td>Saturday - Sunday</td>
-                        <td>Closed</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
     </main>
 
     <!-- Footer -->
+
      <!-- I used the footer element to keep the copyright information seperate from the main content of the website. I grouped the footer text inside its own container so I can organize and position it more easily when I add CSS. I plan to style it to match the bottom of the desktop and mobile mockups. -->
+
     <footer class="site-footer">
         <div class="footer-container">
 
