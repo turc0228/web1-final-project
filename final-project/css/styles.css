@@ -504,7 +504,7 @@ img {
 
 /* I made the Contact Us heading larger and bold so it stands out as the main heading for this section. */
 
-.contact-us h2 {
+.contact-us > h2 {
     font-size: 2.5rem;
     font-weight: 700;
     margin-bottom: 1rem;
@@ -533,7 +533,8 @@ img {
     border: 1px solid #222;
 }
 
-/* I gave the message box the same width, padding and border as the other fields so the form looks consistent. */
+/* I gave the message box the same width, padding and border as the other input fields so the form stays consistent. I added a fixed height and removed resizing so the box keeps the size I chose. */
+
 .contact-form textarea {
     width: 100%;
     height: 150px;
@@ -542,10 +543,83 @@ img {
     resize: none;
 }
 
+/* I used the charcoal background and gold text to match the website's colour palette. The padding gives the Send button some space without making it too large. */
+
+.contact-form button {
+    padding: 0.5rem;
+    background-color: #222;
+    color: #c78c06;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* I made the Hours of Operation heading bold and larger so it stands out from the table underneath. */
+
+.hours-of-operation h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+/* I made the table fill the available width and added a border around the outside to define its edges. */
+
+.hours-of-operation table {
+    width: 100%;
+    border: 1px solid #222;
+}
+
+/* I added padding so the text has space inside each cell and borders to separate the days and hours into individual boxes, like the mobile mockup. */
+
+.hours-of-operation th,
+.hours-of-operation td {
+    padding: 0.5rem;
+    border: 1px solid #222;
+    text-align: left;
+}
+
+/* I gave the table headings a light gold background and centred the text to make them stand out from the opening hours below. */
+
+.hours-of-operation th {
+    background-color: #ffe6ac;
+    text-align: center;
+}
+
+/* I made the Location heading the same size as Hours of Operation and added the same spacing above and below for consistency. */
+
+.location-container h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+/* I made the map fill the available width so it fits inside the Contact Us section on mobile screens. */
+
+.location-container iframe {
+    width: 100%;
+    height: 300px;
+    border: 0;
+}
+
 /****************************
         FOOTER
 ****************************/
 
+/* I used the charcoal background and gold text to match the footer in the mobile mockup. I added padding so the copyright and image credit have space around them. */
+
+footer {
+    background-color: #222;
+    color: #c78c06;
+    padding: 1rem;
+}
+
+/* I added space between the footer paragraphs so the copyright and image credit don't sit too close together. */
+
+footer p {
+    margin-top: 1rem;
+}
 
 /****************************
         MEDIA QUERIES
