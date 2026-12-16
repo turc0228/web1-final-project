@@ -621,6 +621,352 @@ footer p {
     margin-top: 1rem;
 }
 
+
 /****************************
         MEDIA QUERIES
 ****************************/
+
+/* I used a min-width media query so these styles only apply to screens that are 760px or wider. The mobile styles stay as the default, and I change the layout when there is more room. */
+
+@media screen and (min-width: 760px) {
+
+    /****************************
+        HEADER & NAVIGATION
+    ****************************/
+
+    /* I used Flexbox to place the logo, navigation and search bar beside each other on desktop instead of stacking them like the mobile layout. */
+
+    .header-container {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: space-between;
+        width: 82%;
+        max-width: 972px;
+        margin: 0 auto;
+        gap: 1rem;
+        padding: 1rem 0;
+        text-align: left;
+    }
+
+    .header-logo {
+        width: 85px;
+        height: auto;
+        flex-shrink: 0;
+    }
+
+    /* I removed the gold background behind the logo because the desktop mockup shows it directly on the dark header. */
+
+    .header-logo-link {
+        width: auto;
+        background-color: transparent;
+        flex-shrink: 0;
+    }
+
+    /* I changed the navigation links to a horizontal row for desktop and added spacing so each link is easy to distinguish. */
+
+    .main-navigation ul {
+        flex-direction: row;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .main-navigation a {
+        white-space: nowrap;
+        padding: 0.5rem;
+    }
+
+    /* I gave the Home link extra padding so it stands out from the other navigation links. */
+
+    .main-navigation li:first-child a {
+        padding: 1rem 2rem;
+    }
+
+    /* I kept the search bar beside the navigation and allowed it to shrink when the available space in the header gets smaller. */
+
+    .search-form {
+        flex: 1 1 200px;
+        min-width: 0;
+        max-width: 200px;
+        margin: 0;
+    }
+
+
+    /****************************
+            WELCOME BANNER
+    ****************************/
+
+    /* I made the welcome content narrower on desktop so more of the background image is visible around it. */
+
+    .welcome-content {
+        width: 85%;
+        max-width: 1020px;
+        margin: 2rem auto;
+        padding: 1.5rem;
+    }
+
+    .welcome-content h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        max-width: 550px;
+        margin-bottom: 1rem;
+    }
+
+    .welcome-content p {
+        margin-bottom: 1rem;
+    }
+
+
+    /****************************
+            ABOUT US
+    ****************************/
+
+    /* I used Flexbox to place the image and text beside each other on desktop. The gold background still stretches across the full section. */
+
+    .about-us {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        height: 240px;
+        padding: 0.5rem 10%;
+        background-color: #ffe6ac;
+    }
+
+    /* I made the image take up half of the section while keeping it at the same height as the text beside it. */
+
+    .about-us img {
+        width: 50%;
+        height: 100%;
+        object-fit: cover;
+        flex-shrink: 0;
+    }
+
+    /* I let the text use the remaining space beside the image and wrap when needed. */
+
+    .about-content {
+        flex: 1;
+        min-width: 0;
+        padding: 0;
+    }
+
+    .about-content h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .about-content p {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+
+    /****************************
+            OUR SERVICES
+    ****************************/
+
+    /* I set the section width so the heading and service cards line up with the other desktop sections. */
+
+    .our-services {
+        width: 80%;
+        max-width: 972px;
+        margin: 0 auto;
+        padding: 1rem 0;
+    }
+
+    /* I changed the grid to six columns so the first two service cards take up three columns each and the remaining three cards take up two columns each. */
+
+    .services-container {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 1rem;
+    }
+
+    .service-card:nth-child(1),
+    .service-card:nth-child(2) {
+        grid-column: span 3;
+    }
+
+    .service-card:nth-child(n+3) {
+        grid-column: span 2;
+    }
+
+    /* I kept the card content stacked vertically using Flexbox and made the cards fill the available height. */
+
+    .service-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .service-card p {
+        flex: 1;
+        margin-bottom: 0.5rem;
+    }
+
+    /* I centred the button text and stretched the buttons across the bottom of each card. */
+
+    .service-card a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        align-self: stretch;
+        width: auto;
+        margin: 0 0.5rem 0.5rem;
+        text-align: center;
+    }
+
+
+    /****************************
+            OUR VISION
+    ****************************/
+
+    /* I kept the vision background image across the full width of the section. */
+
+    .our-vision {
+        padding: 1.5rem 0;
+    }
+
+    /* I matched the content width to the other sections so the heading, paragraph and button line up on desktop. */
+
+    .vision-content {
+        width: 80%;
+        max-width: 972px;
+        margin: 0 auto;
+        padding: 1.5rem 0;
+    }
+
+
+    /****************************
+            OUR TEAM
+    ****************************/
+
+    /* I matched the team section width to the other sections so the heading and profiles line up. */
+
+    .our-team {
+        width: 80%;
+        max-width: 972px;
+        margin: 0 auto;
+        padding: 1rem 0;
+    }
+
+    /* I used Grid to keep the two team profiles in one column, with each profile taking up its own row. */
+
+    .team-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    /* I used Flexbox to place each team member's image beside their information on desktop. */
+
+    .team-member {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        margin-bottom: 0;
+    }
+
+    /* I made the photos fill their spaces while keeping a consistent height across both team profiles. */
+
+    .team-member img {
+        width: 50%;
+        flex: 0 0 50%;
+        min-width: 0;
+        height: 300px;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .team-content {
+        width: 50%;
+        min-width: 0;
+        padding: 1rem;
+    }
+
+    /* I reversed the second team profile so Bob's information appears on the left and his image appears on the right. */
+
+    .team-member:nth-child(2) {
+        flex-direction: row-reverse;
+    }
+
+
+    /****************************
+            CONTACT US
+    ****************************/
+
+    /* I matched the contact section width to the other sections so its heading lines up with them. */
+
+    .contact-us {
+        width: 80%;
+        max-width: 972px;
+        margin: 0 auto;
+        padding: 1rem 0;
+    }
+
+    /* I used Grid to place the contact form and map beside each other, with the hours underneath them on desktop. */
+
+    .contact-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    /* I placed the contact form in the first grid column. */
+
+    .contact-form-container {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    /* I placed the map in the second grid column beside the contact form. */
+
+    .location-container {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    /* I placed the hours underneath the form and map so they use the full width of the contact section. */
+
+    .hours-of-operation {
+        grid-column: 1 / 3;
+        grid-row: 2;
+    }
+
+    /* I increased the map height so it takes up more space beside the contact form. */
+
+    .location-container iframe {
+        width: 100%;
+        height: 400px;
+    }
+
+
+    /****************************
+                FOOTER
+    ****************************/
+
+    /* I removed the horizontal footer padding so the copyright text lines up with the other content sections. */
+
+    footer {
+        padding: 1rem 0;
+    }
+
+    /* I matched the footer content width to the other sections so the text lines up with them on desktop. */
+
+    .footer-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 80%;
+        max-width: 972px;
+        margin: 0 auto;
+        gap: 0.5rem;
+    }
+
+    /* I added a small amount of space above each paragraph so the footer lines do not sit too close together. */
+
+    .footer-container p {
+        margin-top: 0.5rem;
+    }
+
+}
