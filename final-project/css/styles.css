@@ -96,12 +96,12 @@ img {
     background-color: #222;
 }
 
-/* I used Flexbox with a column direction to stack the logo, navigation and search form vertically on mobile. This follows the order shown in the mobile mockup. */
+/* I used flexbox to stack the header content vertically on mobile. The smaller padding reduces the empty space around the content. */
 
 .header-container {
     display: flex;
     flex-direction: column;
-    padding: 1rem 1rem 1rem;
+    padding: 0.5rem;
     text-align: center;
 }
 
@@ -150,23 +150,23 @@ img {
     color: #222;
 }
 
-/* I used Flexbox to keep the search input and button beside each other. I limited the form width so it does not stretch too far across the mobile screen, and centred it underneath the navigation. */
+/* I used flexbox to keep the search input and button beside each other. The full width makes the search bar stretch across the available space, like in the mobile mockup. */
 
 .search-form {
     display: flex;
-    max-width: 300px;
     width: 100%;
-    margin: 1rem auto;
+    max-width: none;
+    margin: 0.5rem 0 0;
     border: 1px solid #c78c06;
 }
 
-/* I kept the search label in the HTML so the form still has an accessible label, but hid it visually because the placeholder already shows what the input is for. */
+/* I kept the label in my HTML so screen readers can identify the search input. I hid it visually to keep the search bar looking like the mockup. */
 
 .search-form label {
     display: none;
 }
 
-/* I allowed the search input to grow and use the remaining space beside the button. The minimum width of zero stops it from making the form wider than its container. */
+/* Flex 1 makes the input take up the remaining space in the search form. Min-width 0 allows it to shrink without overflowing. */
 
 .search-form input {
     flex: 1;
@@ -175,14 +175,24 @@ img {
     border: none;
 }
 
-/* I used the required gold and charcoal colours to make the search button match the rest of the header. I also added a pointer cursor to show that it can be clicked. */
+/* I used flexbox to centre the search icon inside the button. The charcoal background and gold border match the mobile mockup. */
 
 .search-form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 0.5rem;
-    background-color: #c78c06;
-    color: #222;
-    border: none;
+    background-color: #222;
+    color: #c78c06;
+    border: 1px solid #c78c06;
     cursor: pointer;
+}
+
+/* I used the gold colour for the search icon to match the gold outline of the button. I set the font size to 24px so the symbol is large enough to see clearly. */
+
+.material-symbols-outlined {
+    color: #c78c06;
+    font-size: 24px;
 }
 
 
@@ -216,7 +226,7 @@ img {
     align-self: center;
     margin: 0;
     width: 100%;
-    padding: 1rem;
+    padding: 1.5rem 1rem 1rem;
     background-color: rgba(34, 34, 34, 0.75);
     color: white;
 }
@@ -224,7 +234,7 @@ img {
 /* I made the main heading larger and bold so it stands out over the photograph. The bottom margin gives it some space before the introductory paragraph. */
 
 .welcome-content h1 {
-    font-size: 2.5rem;
+    font-size: 3rem;
     font-weight: 700;
     margin-bottom: 1rem;
 }
@@ -237,15 +247,27 @@ img {
     margin-bottom: 1rem;
 }
 
-/* I styled the Connect with us link to look like a button. The gold background makes it stand out from the dark overlay and helps visitors notice the main link. */
+/* I used flexbox to centre the button text and arrow both vertically and horizontally. I gave it a fixed width and height so it matches the other buttons on the website. */
 
 .welcome-content a {
-    display: inline-block;
-    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 90px;
+    padding: 1rem;
     background-color: #c78c06;
     color: #222;
     text-decoration: none;
-    font-weight: 700;
+    font-weight: 400;
+    font-size: 18px;
+    text-align: center;
+}
+
+/* I added spacing between the button text and arrow so they don't look crowded. */
+
+.welcome-content a span {
+    margin-left: 0.5rem;
 }
 
 
@@ -270,13 +292,13 @@ img {
 /* I added a small amount of space above the text so it does not sit directly against the image. I kept this smaller than the section padding to stay closer to the mobile mockup. */
 
 .about-content {
-    padding-top: 0.5rem;
+    padding-top: 1rem;
 }
 
-/* I made the About Us heading larger and bold so it is easy to identify as the title of this section. */
+/* I increased the heading size to 2rem because the original size looked too small compared to the mobile mockup. */
 
 .about-content h2 {
-    font-size: 1.75rem;
+    font-size: 2rem;
     font-weight: 700;
     margin-bottom: 0.5rem;
 }
@@ -294,11 +316,126 @@ img {
         OUR SERVICES
 ****************************/
 
+/* The mobile mockup stacks the five services in one column. I used Grid for the cards so I can change the number of columns in the desktop media query without changing their HTML order. */
+
+.our-services {
+    padding: 1rem;
+}
+
+.our-services h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+/* Each service is an article with an image, heading, description and link. Flexbox keeps those parts in a vertical order, while leaving padding off the article lets the image meet the card edges. */
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    background-color: #ffe6ac;
+}
+
+.service-card img {
+    width: 100%;
+    height: auto;
+}
+
+/* The mockup leaves a noticeable gap between each image and its heading. I used margin on the heading so that space is added below the image without shrinking the image area. */
+
+.service-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 1.25rem 0.5rem 0;
+}
+
+.service-card p {
+    font-size: 0.85rem;
+    margin: 0.75rem 0.5rem;
+}
+
+/* I kept the service buttons the same size as the welcome and vision buttons. I used flexbox to centre the text and arrow, while keeping the buttons aligned to the left of each service card like the mockup. */
+
+.service-card a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 90px;
+    padding: 1rem;
+    margin: 0 0.5rem 0.5rem;
+    background-color: #222;
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+    text-align: center;
+}
+
+.service-card a span {
+    margin-left: 0.5rem;
+}
+
 
 /****************************
         OUR VISION
 ****************************/
 
+/* The mockup shows the photo filling the vision section with text on top. I moved the image into the CSS background so it would not take up a separate space in the layout. */
+
+.our-vision {
+    background-image: url("../images/vision.jpg");
+    background-size: cover;
+    background-position: center;
+    padding: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* I reduced the padding inside the vision content to bring the heading, paragraph and button closer together while keeping space around the section itself. */
+
+.vision-content {
+    padding: 0.5rem;
+    color: white;
+}
+
+.vision-content h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.vision-content p {
+    margin-bottom: 1rem;
+}
+
+/* I matched the vision button dimensions to the other buttons so the website has a consistent appearance. I kept its gold border and transparent dark background because the button sits over a photograph. */
+
+.vision-content a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 90px;
+    padding: 1rem;
+    margin-top: 0.25rem;
+    border: 1px solid #c78c06;
+    background-color: rgba(34, 34, 34, 0.75);
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+    text-align: center;
+}
+
+/* The extra margin separates the arrow from the button text. */
+
+.vision-content a span {
+    margin-left: 0.5rem;
+}
 
 /****************************
         OUR TEAM
